@@ -3,11 +3,11 @@
 ### 一、添加模块依赖
 
 ```xml
-	<dependency>
+<dependency>
       <groupId>com.zto.zms</groupId>
       <artifactId>zms-sdk</artifactId>
       <version>1.0.0.RELEASE</version>
-  </dependency>
+</dependency>
 ```
 
 ### 二、启用ZMS
@@ -18,7 +18,7 @@ zms_zk地址是在zms管理系统配置的zookeeper数据源地址。
 
   在启动参数上设置zms_zk地址
 
-  ![image-20200520111826652](images\image-20200520111826652.png)
+  ![image-20200520111826652](images/image-20200520111826652.png)
 
 - ###### 生产环境
 
