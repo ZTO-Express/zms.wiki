@@ -22,41 +22,43 @@
 
 4. 您需要创建的主题(功能介绍第8步：<a href="#create-topic">新增主题</a>)：
 
-   **statistic_topic_consumerinfo：zms-sdk会将消费组监控指标发送到zmsCollector服务进行统计**
+   **statistic_topic_consumerinfo**：zms-sdk会将消费组监控指标发送到zmsCollector服务进行统计
 
-   **statistic_topic_producerinfo：zms-sdk会将主题监控指标发送到zmsCollector服务进行统计**
+   **statistic_topic_producerinfo**：zms-sdk会将主题监控指标发送到zmsCollector服务进行统计
 
-   ZMS_ALERT_RULE：zms管理系统会将告警信息发送到zmsAlert服务
+   **ZMS_ALERT_RULE**：zms管理系统会将告警信息发送到zmsAlert服务
 
 5. 您需要创建的消费组(功能介绍第9步：<a href="#create-consumer">新增消费组</a>)：
 
-  **statistic_topic_consumerinfo_consumer：对应主题为statistic_topic_consumerinfo**
+   **statistic_topic_consumerinfo_consumer**：对应主题为statistic_topic_consumerinfo
   
-  **statistic_topic_producerinfo_consumer：对应主题为statistic_topic_producerinfo**
+   **statistic_topic_producerinfo_consumer**：对应主题为statistic_topic_producerinfo
   
-  **ZMS_ALERT_RULE_REFRESH：对应主题为ZMS_ALERT_RULE**
+   **ZMS_ALERT_RULE_REFRESH**：对应主题为ZMS_ALERT_RULE
 
 ### 功能介绍
-1. **登录**
+1. #### **登录**
 
    zms接入ldap协议实现用户的登录，如未接入ldap协议，可以在配置文件中自定义登录的用户，已配置使用admin用户(密码admin)登录。
 
    ![image-20200519134919126](images/image-20200519134919126.png)
 
-2. **首页**
+2.  #### **首页**
 
    1. 左侧菜单栏展示环境、当前环境下的主机、当前环境下的服务。服务现有7种类型：数据采集ZMSCollector、告警ZMSAlert、Kafka、Rocketmq、Zookeeper、influxDB、备份ZMSBackupCluster。
    2.  右侧菜单栏展示集群服务的节点个数、tps以及集群的日消息量，可切换环境查看。
 
    ![image-20200519134817832](images/image-20200519134817832.png)
 
-3. **<a name="add-host">添加主机</a>**
+3. #### **添加主机<a name="add-host"> </a>**
 
    > 在环境下点击添加主机，向当前环境添加主机，复制弹出的url链接，在对应的主机上使用root执行该命令，会自动下载安装。
-   
+
    ![image-20200519204135934](images/image-20200519204135934.png)
 
-4. **<a name="add-service">添加服务</a>**
+   
+
+4. #### **添加服务<a name="add-service"> </a>**
   
    1. 在环境下点击添加服务，向当前环境添加服务
    
@@ -72,13 +74,15 @@
    
       ![image-20200519204209094](images/image-20200519204209094.png)
 
-5. **<a name="datasource">配置数据源</a>**
+5. #### **配置数据源<a name="datasource"> </a>**
 
    > 当添加好Zookeeper和influxDB服务后，需要配置环境的数据源，Zookeeper为zms集群、主题、消费组的元数据管理，在创建主题或消费组之前需要配置好。influxDB为统计zms集群、主题、消费组监控数据。
 
    ![image-20200519204716639](images/image-20200519204716639.png)
 
-6. **主机管理**
+   
+
+6. #### **主机管理**
 
    在首页可通过点击环境下的主机，进入当前环境的主机管理页面
 
@@ -92,7 +96,7 @@
 
    ![image-20200520092339365](images/image-20200520092339365.png)
 
-7. **服务管理**
+7. #### **服务管理**
 
    **集群指标**
 
@@ -116,9 +120,9 @@
 
    ![image-20200519203559195](images/image-20200519203559195.png)
 
-8. **主题管理**
+8. #### **主题管理**
 
-   **<a name="create-topic">新增主题</a>**
+   **新增主题<a name="create-topic"> </a>**
 
    新增需要选择主题所在环境，在选择的环境创建对应的主题资源，不同环境的客户端才能正常发送消息，如：业务方希望申请一个主题，可以在开发、测试、生产环境都能使用，那需要勾选开发、测试、生产环境。
 
@@ -154,9 +158,9 @@
 
    ![image-20200519150506165](images/image-20200519150506165.png)
 
-9. **消费组管理**
+9. #### **消费组管理**
 
-   **<a name="create-consumer">新增消费组</a>**
+   **新增消费组<a name="create-consumer"> </a>**
 
    输入消费组名称和订阅的主题创建消费组，不需要选择环境，系统会根据消费组订阅的主题，自动在主题所在的所有环境，创建消费组资源，因此如果主题申请的时绑定的环境有开发、测试、生产，那么，消费组可以在开发、测试、生产正常消费。
 
@@ -182,7 +186,7 @@
 
    ![image-20200519154551893](images/image-20200519154551893.png)
 
-10. **告警管理**
+10. #### **告警管理**
 
     **告警新增**
 
@@ -194,13 +198,13 @@
 
     > 用户只能删除【接收人】是本人的告警(管理员可全部删除)，删除告警会将该其所在环境下的所有告警事件全都删除。
 
-11. **消费延迟**
+11. #### **消费延迟**
 
     可以查询不同环境、不同集群的消费组的延迟数，用于消费预警。当延迟数过大时，需要排查是否消费过慢。
 
     ![image-20200519155640211](images/image-20200519155640211.png)
 
-12. **集群迁移**
+12. #### **集群迁移**
 
     1. 选择当前环境与原集群类型一致的目标集群，如原集群为Rocketmq类型，目标集群也必须为Rocketmq类型。
 
