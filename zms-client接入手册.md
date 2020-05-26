@@ -1,11 +1,11 @@
-> zms-sdk支持Rocketmq和Kafka集群消息的发送和消费，使用zms-sdk需要在zms管理系统进行元数据的维护。
+> zms-client支持Rocketmq和Kafka集群消息的发送和消费，使用zms-client需要在zms管理系统进行元数据的维护。
 
 ### 一、添加模块依赖
 
 ```xml
 <dependency>
       <groupId>com.zto.zms</groupId>
-      <artifactId>zms-sdk</artifactId>
+      <artifactId>zms-client</artifactId>
       <version>1.0.0.RELEASE</version>
 </dependency>
 ```

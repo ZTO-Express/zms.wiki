@@ -55,13 +55,13 @@ ZMS主要功能：多环境管理、自动化服务安装、集群管理、自�
 
   zms-agent通过supervisor对主机上的进行进行管理，可实现进程状态监控、异常退出重启等功能。
 
-### zms-sdk
+### zms-client
 
 ![image-20200520232243938](images/image-20200520232243938.png)
 
-> zms-sdk 用于客户端进行发送与消费消息，其原理是通过指定zms-sdk特定环境DataSource的zookeeper集群，来订阅该环境中所有消息集群信息（集群、主题、消费组原数据），创建producer和consumer。如果集群节点有变更，会触发producer和consumer的重建，达到客户端与集群关系保持一致。
+> zms-client 用于客户端进行发送与消费消息，其原理是通过指定zms-client特定环境DataSource的zookeeper集群，来订阅该环境中所有消息集群信息（集群、主题、消费组原数据），创建producer和consumer。如果集群节点有变更，会触发producer和consumer的重建，达到客户端与集群关系保持一致。
 
-zms-sdk的工作流程，首先需要了解下面这些问题
+zms-client的工作流程，首先需要了解下面这些问题
 
 1. DataSource是什么时候和集群做绑定
 
@@ -81,7 +81,7 @@ zms-sdk的工作流程，首先需要了解下面这些问题
 
 采集的数据来自两个部分
 
-1. 客户端指标采集，zms-sdk会采集当前客户端的producer、consumer的指标，包括：发送、消费消息tps、成功率、耗时等。然后将指标发送到主题队列，zmsCollector通过订阅主题，将指标数据写入到influxDB
+1. 客户端指标采集，zms-client会采集当前客户端的producer、consumer的指标，包括：发送、消费消息tps、成功率、耗时等。然后将指标发送到主题队列，zmsCollector通过订阅主题，将指标数据写入到influxDB
 2. 集群指标采集，通过读取zmsCollector依赖的zookeeper（一般为当前环境数据源的zookeeper）的zms节点集群元数据（/zms/cluster/），连接集群，读取集群指标信息，并将指标数据写入到influxDB。如果是kafka集群，需要配置启动参数com.sun.management.jmxremote.port=9999。
 
 
