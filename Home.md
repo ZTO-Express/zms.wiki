@@ -50,7 +50,7 @@ GitHub下载地址：[安装包]()
 
 2. **修改ZMS启动配置**
 
-   > ${project-dir}/conf/conf/application.properties
+   > ${project-dir}/conf/application.properties
 
    ```properties
    spring.datasource.url = jdbc:mysql://${you.mysql.host:port}/zms?useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai
@@ -177,7 +177,7 @@ GitHub下载地址：[安装包]()
 
    [zms-client接入手册](https://github.com/ZTO-Express/zms/wiki/zms-client%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C)
    
-3.  **zms设计文档**
+3. **zms设计文档**
 
    [zms设计文档](https://github.com/ZTO-Express/zms/wiki/zms%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3)
 
