@@ -12,6 +12,9 @@ ZMS是ZTO Message Service的缩写，使用方与集群解耦，屏蔽各消息�
 **客户端快速接入**
 
 * 屏蔽消息接入方使用不同类型集群之间的差异（zms-client）
+* 加密消息（待开源）
+* 灰度消息（待开源）
+* 消息轨迹（待开源）
 
 **自动化运维**
 
@@ -98,17 +101,27 @@ GitHub下载地址：[安装包](https://github.com/ZTO-Express/zms/releases/dow
 
 1. 下载源码
 
-   1. 首先需要安装Git LFS ,安装链接  [https://git-lfs.github.com](https://git-lfs.github.com/)
+   ``` shell
+    git clone https://github.com/ZTO-Express/zms.git
+   ```
 
-   2. 下载源码 
+2. 下载第三方软件安装包（可选）
 
-      ``` shell
-       git lfs clone https://github.com/ZTO-Express/zms.git
-      ```
+   如果跳过此步骤，ZMS添加主机时，主机必须有JDK环境，并且有外部网络访问权限
 
-2. **进入项目根目录，初始化库**
+   > 为了提升主机初始化速度，我们可以将主机需要安装软件包提前下载到ZMS管理后台的软件包目录，在主机进行初始化下载软件包时，直接通从ZMS的本地文件目录直接下载。
 
-   > 设置数据库地址：zms-parent/distribution/pom.xml
+   1. 下载地址:
+
+       [服务安装包](https://github.com/ZTO-Express/zms/releases/download/1.0.0/zms-lib.zip)
+
+   2. 解压文件：
+
+      将压缩包解压到 ${project.dir}/distribution/lib/
+
+3. **进入项目根目录，初始化库**
+
+   > 设置数据库地址：${project.dir}/distribution/pom.xml
 
    ```xml
       <driver>com.mysql.jdbc.Driver</driver>
@@ -117,7 +130,7 @@ GitHub下载地址：[安装包](https://github.com/ZTO-Express/zms/releases/dow
        <password>${password}</password>
    ```
 
-   > zms-parent/zms-portal/src/main/resources/application.properties
+   > ${project.dir}/zms-portal/src/main/resources/application.properties
 
    ```properties
    spring.datasource.url = jdbc:mysql://${you.mysql.host:port}/zms?useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai
@@ -136,34 +149,34 @@ GitHub下载地址：[安装包](https://github.com/ZTO-Express/zms/releases/dow
 
    
 
-   初始化库命令，进入目录：zms-parent/distribution（只需初始化一次）
+   初始化库命令，进入目录：${project.dir}/distribution（只需初始化一次）
 
    ```she
    mvn sql:execute
    ```
 
-3. **项目根目录打包**
+4. **项目根目录打包**
 
-   > zms-parent/，生成压缩包: zms-parent/distribution/target/zms-assembly-${project.version}.tar.gz
+   > 生成压缩包: distribution/target/zms-assembly-${project.version}.tar.gz
 
    ```she
    > mvn clean install -DskipTests -P npm-build
    ```
 
-4. **解压压缩包**
+5. **解压压缩包**
 
    ```sh
    > tar -zxvf zms-assembly-${project.version}.tar.gz
    ```
 
-5. **启动服务**
+6. **启动服务**
 
    ```sh
    > cd zms-assembly-${project.version}
    > bin/server.sh start
    ```
 
-6. **当显示下面的日志，说明启动成功**
+7. **当显示下面的日志，说明启动成功**
 
    ``` she
     server.port:8088 
@@ -171,7 +184,7 @@ GitHub下载地址：[安装包](https://github.com/ZTO-Express/zms/releases/dow
     Start success,pid:[12866] 
    ```
 
-7. **访问服务**
+8. **访问服务**
 
    地址：http://locallhost:8088
 
@@ -192,4 +205,3 @@ GitHub下载地址：[安装包](https://github.com/ZTO-Express/zms/releases/dow
     [zms设计文档](https://github.com/ZTO-Express/zms/wiki/zms%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3)
 
   
-
