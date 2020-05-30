@@ -45,15 +45,15 @@ GitHub下载地址：[安装包](https://github.com/ZTO-Express/zms/releases/dow
 
    解压安装包，将初始化脚本导入到mysql数据库
 
-   > 例如连接msql客户端，通过原生命令导入 ${project-dir}:项目根目录
+   > 例如连接msql客户端，通过原生命令导入 ${project.dir}:项目根目录
 
    ```she
-   > source ${project-dir}/sql/zmsdb.sql
+   > source ${project.dir}/sql/zmsdb.sql
    ```
 
 2. **修改ZMS启动配置**
 
-   > ${project-dir}/conf/application.properties
+   > ${project.dir}/conf/application.properties
 
    ```properties
    spring.datasource.url = jdbc:mysql://${you.mysql.host:port}/zms?useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai
@@ -76,7 +76,7 @@ GitHub下载地址：[安装包](https://github.com/ZTO-Express/zms/releases/dow
 3. **启动ZMS管理后台**
 
    ```she
-   > ${project-dir}bin/server.sh start
+   > ${project.dir}bin/server.sh start
    ```
 
 4. **当显示下面的日志，说明启动成功**
