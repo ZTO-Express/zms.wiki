@@ -47,7 +47,7 @@ GitHub下载地址：[安装包](https://github.com/ZTO-Express/zms/releases/dow
 
    > 例如连接msql客户端，通过原生命令导入 ${project.dir}:项目根目录
 
-   ```she
+   ```shell
    > source ${project.dir}/sql/zmsdb.sql
    ```
 
@@ -75,13 +75,13 @@ GitHub下载地址：[安装包](https://github.com/ZTO-Express/zms/releases/dow
 
 3. **启动ZMS管理后台**
 
-   ```she
+   ```shell
    > ${project.dir}bin/server.sh start
    ```
 
 4. **当显示下面的日志，说明启动成功**
 
-   ``` she
+   ``` shell
     server.port:8088 
     logging.path:/data/logs/zms-portal 
     Start success,pid:[12866] 
@@ -151,7 +151,7 @@ GitHub下载地址：[安装包](https://github.com/ZTO-Express/zms/releases/dow
 
    初始化库命令，进入目录：${project.dir}/distribution（只需初始化一次）
 
-   ```she
+   ```shell
    mvn sql:execute
    ```
 
@@ -159,9 +159,11 @@ GitHub下载地址：[安装包](https://github.com/ZTO-Express/zms/releases/dow
 
    > 生成压缩包: distribution/target/zms-assembly-${project.version}.tar.gz
 
-   ```she
-   > mvn clean install -DskipTests -P npm-build
+   ```shell
+   > mvn clean install -DskipTests 
    ```
+
+   > 如果需要刷新前端静态资源，执行如下命令 在打包命令后新增：-P npm-build
 
 5. **解压压缩包**
 
@@ -178,7 +180,7 @@ GitHub下载地址：[安装包](https://github.com/ZTO-Express/zms/releases/dow
 
 7. **当显示下面的日志，说明启动成功**
 
-   ``` she
+   ``` shell
     server.port:8088 
     logging.path:/data/logs/zms-portal 
     Start success,pid:[12866] 
@@ -204,4 +206,10 @@ GitHub下载地址：[安装包](https://github.com/ZTO-Express/zms/releases/dow
 
     [zms设计文档](https://github.com/ZTO-Express/zms/wiki/zms%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3)
 
-  
+
+### 支持
+
+| ZMS开源支持群，群号：33307437 |
+|:--|
+| <img src="images/image-20200604100528525.png" alt="image-20200604095426023" width="250" height="330"/> |
+

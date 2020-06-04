@@ -45,7 +45,7 @@ zms_zk地址是在zms管理系统配置的zookeeper数据源地址。
             Properties properties = new Properties();
             properties.put("timeout", 30);
             properties.put("retries", 0);
-            SendResponse response = Zms.send("test-send-message", new SimpleMessageBuilder().buildPaylod((System.currentTimeMillis() + "").getBytes()).buildTags("122").build(), properties);
+            SendResult response = Zms.send("test-send-message", new SimpleMessage((System.currentTimeMillis() + "").getBytes()), properties);
             System.out.println(response.getCode() + response.getMsgId() + response.getMsg());
 
             try {
@@ -65,26 +65,20 @@ zms_zk地址是在zms管理系统配置的zookeeper数据源地址。
             Properties properties = new Properties();
             properties.put("timeout", 100);
             properties.put("retries", 0);
-            Zms.sendAsync("test-send-message", new SimpleMessageBuilder().buildPaylod((System.currentTimeMillis() + "").getBytes()).buildTags("122").build(), properties, new ZmsCallBack() {
-                @Override
-                public void onException(Throwable exception) {
-                    System.out.println(exception);
-                    System.out.println("1");
-                }
+         		Zms.sendAsync("test-send-message", new SimpleMessage((System.currentTimeMillis() + "").getBytes()), properties, new SendCallback() {
+              @Override
+              public void onException(Throwable exception) {
+                System.out.println(exception);
+                System.out.println("1");
+              }
 
-                @Override
-                public void onResult(SendResponse response) {
-                    System.out.println("2");
-                    System.out.println(response.getCode() + response.getMsgId() + response.getMsg());
+              @Override
+              public void onResult(SendResult response) {
+                System.out.println("2");
+                System.out.println(response.getCode() + response.getMsgId() + 		 response.getMsg());
 
-                }
+              }
             });
-
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
         }
     }
 
@@ -116,7 +110,7 @@ zms_zk地址是在zms管理系统配置的zookeeper数据源地址。
 1. **发送消息**
 
    ```java
-   public static void sendAsync(String topic, SimpleMessage simpleMessage, Properties properties, ZmsCallBack callBack)
+   public static void sendAsync(String topic, SimpleMessage simpleMessage, Properties properties, SendCallback callBack)
    ```
 
    topic：主题
@@ -174,7 +168,7 @@ zms_zk地址是在zms管理系统配置的zookeeper数据源地址。
 1. **发送消息**
 
    ```java
-   public static void sendAsync(String topic, SimpleMessage simpleMessage, Properties properties, ZmsCallBack callBack)
+   public static void sendAsync(String topic, SimpleMessage simpleMessage, Properties properties, SendCallback callBack)
    ```
 
    topic：主题
