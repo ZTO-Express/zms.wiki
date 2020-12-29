@@ -211,5 +211,5 @@ GitHub下载地址：[安装包](https://github.com/ZTO-Express/zms/releases/dow
 
 | ZMS开源支持群，群号：33307437 |
 |:--|
-| <img src="images/image-20200604100528525.png" alt="image-20200604095426023" width="250" height="330"/> |
+| <img src="https://gitee.com/zto_express/zms/wikis/images/image-20200604100528525.png" alt="image-20200604095426023" width="250" height="330"/> |
 
